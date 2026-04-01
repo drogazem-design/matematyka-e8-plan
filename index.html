@@ -133,9 +133,10 @@
     .week-progress-fill{height:100%;border-radius:var(--radius-full);transition:width .5s ease}
     .week-pct-mini{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:600}
     .week-chevron{margin-left:var(--space-2);color:var(--color-text-faint);transition:transform var(--transition)}
-    .week-card.open .week-chevron{transform:rotate(180deg)}
-    .week-body{display:none;padding:0 var(--space-6) var(--space-6);border-top:1px solid var(--color-divider)}
-    .week-card.open .week-body{display:block}
+    .week-card.closed .week-chevron{transform:rotate(0deg)}
+    .week-chevron{transform:rotate(180deg)}
+    .week-body{display:block;padding:0 var(--space-6) var(--space-6);border-top:1px solid var(--color-divider)}
+    .week-card.closed .week-body{display:none}
     .week-focus{display:flex;align-items:flex-start;gap:var(--space-2);background:var(--color-surface-2);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:var(--space-4) 0;font-size:var(--text-sm);color:var(--color-text-muted)}
     .week-focus strong{color:var(--color-primary);font-weight:600}
 
@@ -510,7 +511,7 @@
   update();setInterval(update,1000);
 })();
 
-function toggleWeek(headerEl){headerEl.closest('.week-card').classList.toggle('open')}
+function toggleWeek(headerEl){headerEl.closest('.week-card').classList.toggle('closed')}
 
 let totalXP=0,tasksDone=0;
 const TASKS_ALL=document.querySelectorAll('.task-item').length;
